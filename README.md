@@ -7,7 +7,7 @@ Kalkulator untuk menghitung luas & keliling bangun datar serta volume & luas per
 🌐 **Live Demo:** https://taqiyyhdh.github.io/calculator-geometry/
 
 ## 📸 Preview
-<img width="853" height="472" alt="Preview Kalkulator Geometri" src="https://github.com/user-attachments/assets/4a52312f-9f78-42c2-ac13-4dd4ee11932b" />
+<img width="758" height="474" alt="Preview Kalkulator Geometri" src="https://github.com/user-attachments/assets/f251dcc1-2ff3-43df-9015-9989afac21a3" />
 
 ## ✨ Fitur
 - **Bangun datar** (luas & keliling): Persegi, Persegi Panjang, Segitiga, Lingkaran, Trapesium, Jajargenjang, Belah Ketupat, Layang-Layang
