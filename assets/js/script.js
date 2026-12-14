@@ -131,7 +131,209 @@ const SHAPES = {
 };
 
 // ============================================================
-// Panel kalkulator: pilih bangun -> form input dinamis
+// Rumus: setiap bangun mengembalikan daftar hasil beserta langkahnya.
+// Baris terakhir tiap hasil ("L = 25 cm²") ditambahkan otomatis.
+// ============================================================
+
+const fmt = (n) => n.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+const unitOf = (pow) => UNIT + (pow === 3 ? '³' : pow === 2 ? '²' : '');
+
+function triangleError(a, b, c, height) {
+  if (a + b <= c || a + c <= b || b + c <= a) {
+    return 'Ketiga sisi tidak membentuk segitiga: jumlah dua sisi mana pun harus lebih besar dari sisi ketiga.';
+  }
+  if (height > Math.min(b, c)) {
+    return 'Tinggi segitiga tidak boleh lebih panjang dari sisi kedua maupun sisi ketiga.';
+  }
+  return null;
+}
+
+const FORMULAS = {
+  // --- Bangun datar: luas & keliling ---
+  persegi: {
+    calc: ({ s }) => [
+      { label: 'Luas', sym: 'L', pow: 2, value: s * s, steps: ['L = s × s', `L = ${fmt(s)} × ${fmt(s)}`] },
+      { label: 'Keliling', sym: 'K', pow: 1, value: 4 * s, steps: ['K = 4 × s', `K = 4 × ${fmt(s)}`] },
+    ],
+  },
+  'persegi-panjang': {
+    calc: ({ p, l }) => [
+      { label: 'Luas', sym: 'L', pow: 2, value: p * l, steps: ['L = p × l', `L = ${fmt(p)} × ${fmt(l)}`] },
+      {
+        label: 'Keliling', sym: 'K', pow: 1, value: 2 * (p + l),
+        steps: ['K = 2 × (p + l)', `K = 2 × (${fmt(p)} + ${fmt(l)})`],
+      },
+    ],
+  },
+  segitiga: {
+    validate: ({ a, t, b, c }) => triangleError(a, b, c, t),
+    calc: ({ a, t, b, c }) => [
+      { label: 'Luas', sym: 'L', pow: 2, value: 0.5 * a * t, steps: ['L = ½ × a × t', `L = ½ × ${fmt(a)} × ${fmt(t)}`] },
+      {
+        label: 'Keliling', sym: 'K', pow: 1, value: a + b + c,
+        steps: ['K = a + b + c', `K = ${fmt(a)} + ${fmt(b)} + ${fmt(c)}`],
+      },
+    ],
+  },
+  lingkaran: {
+    calc: ({ r }) => [
+      {
+        label: 'Luas', sym: 'L', pow: 2, value: Math.PI * r * r,
+        steps: ['L = π × r²', `L = π × ${fmt(r)}²`, `L = 3,14159… × ${fmt(r * r)}`],
+      },
+      {
+        label: 'Keliling', sym: 'K', pow: 1, value: 2 * Math.PI * r,
+        steps: ['K = 2 × π × r', `K = 2 × π × ${fmt(r)}`],
+      },
+    ],
+  },
+  trapesium: {
+    validate: ({ t, c, d }) => (t > Math.min(c, d) ? 'Tinggi trapesium tidak boleh lebih panjang dari kaki-kakinya.' : null),
+    calc: ({ a, b, t, c, d }) => [
+      {
+        label: 'Luas', sym: 'L', pow: 2, value: 0.5 * (a + b) * t,
+        steps: ['L = ½ × (a + b) × t', `L = ½ × (${fmt(a)} + ${fmt(b)}) × ${fmt(t)}`],
+      },
+      {
+        label: 'Keliling', sym: 'K', pow: 1, value: a + b + c + d,
+        steps: ['K = a + b + c + d', `K = ${fmt(a)} + ${fmt(b)} + ${fmt(c)} + ${fmt(d)}`],
+      },
+    ],
+  },
+  jajargenjang: {
+    validate: ({ t, b }) => (t > b ? 'Tinggi jajargenjang tidak boleh lebih panjang dari sisi miringnya.' : null),
+    calc: ({ a, t, b }) => [
+      { label: 'Luas', sym: 'L', pow: 2, value: a * t, steps: ['L = a × t', `L = ${fmt(a)} × ${fmt(t)}`] },
+      {
+        label: 'Keliling', sym: 'K', pow: 1, value: 2 * (a + b),
+        steps: ['K = 2 × (a + b)', `K = 2 × (${fmt(a)} + ${fmt(b)})`],
+      },
+    ],
+  },
+  'belah-ketupat': {
+    calc: ({ d1, d2 }) => {
+      const s = Math.hypot(d1 / 2, d2 / 2);
+      return [
+        { label: 'Luas', sym: 'L', pow: 2, value: 0.5 * d1 * d2, steps: ['L = ½ × d₁ × d₂', `L = ½ × ${fmt(d1)} × ${fmt(d2)}`] },
+        {
+          label: 'Keliling', sym: 'K', pow: 1, value: 4 * s,
+          steps: [
+            's = √((d₁ ÷ 2)² + (d₂ ÷ 2)²)',
+            `s = √(${fmt(d1 / 2)}² + ${fmt(d2 / 2)}²) = ${fmt(s)}`,
+            'K = 4 × s',
+            `K = 4 × ${fmt(s)}`,
+          ],
+        },
+      ];
+    },
+  },
+  'layang-layang': {
+    calc: ({ d1, d2, a, b }) => [
+      { label: 'Luas', sym: 'L', pow: 2, value: 0.5 * d1 * d2, steps: ['L = ½ × d₁ × d₂', `L = ½ × ${fmt(d1)} × ${fmt(d2)}`] },
+      {
+        label: 'Keliling', sym: 'K', pow: 1, value: 2 * (a + b),
+        steps: ['K = 2 × (a + b)', `K = 2 × (${fmt(a)} + ${fmt(b)})`],
+      },
+    ],
+  },
+
+  // --- Bangun ruang: volume & luas permukaan ---
+  kubus: {
+    calc: ({ s }) => [
+      { label: 'Volume', sym: 'V', pow: 3, value: s ** 3, steps: ['V = s³', `V = ${fmt(s)}³`] },
+      { label: 'Luas Permukaan', sym: 'LP', pow: 2, value: 6 * s * s, steps: ['LP = 6 × s²', `LP = 6 × ${fmt(s)}²`] },
+    ],
+  },
+  balok: {
+    calc: ({ p, l, t }) => [
+      { label: 'Volume', sym: 'V', pow: 3, value: p * l * t, steps: ['V = p × l × t', `V = ${fmt(p)} × ${fmt(l)} × ${fmt(t)}`] },
+      {
+        label: 'Luas Permukaan', sym: 'LP', pow: 2, value: 2 * (p * l + p * t + l * t),
+        steps: [
+          'LP = 2 × (p×l + p×t + l×t)',
+          `LP = 2 × (${fmt(p * l)} + ${fmt(p * t)} + ${fmt(l * t)})`,
+        ],
+      },
+    ],
+  },
+  tabung: {
+    calc: ({ r, t }) => [
+      {
+        label: 'Volume', sym: 'V', pow: 3, value: Math.PI * r * r * t,
+        steps: ['V = π × r² × t', `V = π × ${fmt(r)}² × ${fmt(t)}`],
+      },
+      {
+        label: 'Luas Permukaan', sym: 'LP', pow: 2, value: 2 * Math.PI * r * (r + t),
+        steps: ['LP = 2 × π × r × (r + t)', `LP = 2 × π × ${fmt(r)} × (${fmt(r)} + ${fmt(t)})`],
+      },
+    ],
+  },
+  kerucut: {
+    calc: ({ r, t }) => {
+      const s = Math.hypot(r, t);
+      return [
+        {
+          label: 'Volume', sym: 'V', pow: 3, value: (Math.PI * r * r * t) / 3,
+          steps: ['V = ⅓ × π × r² × t', `V = ⅓ × π × ${fmt(r)}² × ${fmt(t)}`],
+        },
+        {
+          label: 'Luas Permukaan', sym: 'LP', pow: 2, value: Math.PI * r * (r + s),
+          steps: [
+            's = √(r² + t²)',
+            `s = √(${fmt(r)}² + ${fmt(t)}²) = ${fmt(s)}`,
+            'LP = π × r × (r + s)',
+            `LP = π × ${fmt(r)} × (${fmt(r)} + ${fmt(s)})`,
+          ],
+        },
+      ];
+    },
+  },
+  bola: {
+    calc: ({ r }) => [
+      { label: 'Volume', sym: 'V', pow: 3, value: (4 / 3) * Math.PI * r ** 3, steps: ['V = 4/3 × π × r³', `V = 4/3 × π × ${fmt(r)}³`] },
+      { label: 'Luas Permukaan', sym: 'LP', pow: 2, value: 4 * Math.PI * r * r, steps: ['LP = 4 × π × r²', `LP = 4 × π × ${fmt(r)}²`] },
+    ],
+  },
+  'prisma-segitiga': {
+    validate: ({ a, ta, b, c }) => triangleError(a, b, c, ta),
+    calc: ({ a, ta, b, c, t }) => {
+      const base = 0.5 * a * ta;
+      return [
+        {
+          label: 'Volume', sym: 'V', pow: 3, value: base * t,
+          steps: ['V = (½ × a × tₐ) × t', `V = (½ × ${fmt(a)} × ${fmt(ta)}) × ${fmt(t)}`, `V = ${fmt(base)} × ${fmt(t)}`],
+        },
+        {
+          label: 'Luas Permukaan', sym: 'LP', pow: 2, value: 2 * base + (a + b + c) * t,
+          steps: [
+            'LP = 2 × luas alas + keliling alas × t',
+            `LP = 2 × ${fmt(base)} + (${fmt(a)} + ${fmt(b)} + ${fmt(c)}) × ${fmt(t)}`,
+          ],
+        },
+      ];
+    },
+  },
+  'limas-segiempat': {
+    calc: ({ s, t }) => {
+      const slant = Math.hypot(t, s / 2);
+      return [
+        { label: 'Volume', sym: 'V', pow: 3, value: (s * s * t) / 3, steps: ['V = ⅓ × s² × t', `V = ⅓ × ${fmt(s)}² × ${fmt(t)}`] },
+        {
+          label: 'Luas Permukaan', sym: 'LP', pow: 2, value: s * s + 2 * s * slant,
+          steps: [
+            'tₛ = √(t² + (s ÷ 2)²)   ← tinggi sisi tegak',
+            `tₛ = √(${fmt(t)}² + ${fmt(s / 2)}²) = ${fmt(slant)}`,
+            'LP = s² + 4 × (½ × s × tₛ)',
+            `LP = ${fmt(s)}² + 4 × (½ × ${fmt(s)} × ${fmt(slant)})`,
+          ],
+        },
+      ];
+    },
+  },
+};
+
+// ============================================================
+// Panel kalkulator: pilih bangun -> form input -> hasil
 // ============================================================
 
 const CARD_SELECTED = ['bg-butter-100', 'border-brand-brown', 'ring-2', 'ring-brand-brown/30'];
@@ -151,11 +353,129 @@ function setupPanel(prefix) {
   const form = document.getElementById(`form-${prefix}`);
   const resetButton = document.getElementById(`reset-${prefix}`);
   const resultCard = document.getElementById(`${prefix}-result-card`);
+  const badgesEl = document.getElementById(`${prefix}-result-badges`);
+  const stepsEl = document.getElementById(`${prefix}-result-steps`);
+  const copyButton = document.getElementById(`copy-${prefix}`);
+  const copyLabel = copyButton.querySelector('span');
 
   let currentKey = null;
+  let copyText = '';
+  let copyTimer = null;
 
+  // Validasi dilakukan sendiri supaya pesan errornya berbahasa Indonesia & konsisten
   form.noValidate = true;
-  form.addEventListener('submit', (event) => event.preventDefault());
+
+  const errorEl = document.createElement('p');
+  errorEl.id = `${prefix}-error`;
+  errorEl.setAttribute('role', 'alert');
+  errorEl.className = 'hidden mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700';
+  inputsEl.after(errorEl);
+
+  function showError(message) {
+    errorEl.textContent = message;
+    errorEl.classList.remove('hidden');
+  }
+
+  function clearError() {
+    errorEl.textContent = '';
+    errorEl.classList.add('hidden');
+  }
+
+  function hideResult() {
+    resultCard.classList.add('hidden');
+    copyText = '';
+  }
+
+  function readValues(shape) {
+    const values = {};
+    const invalid = [];
+    shape.fields.forEach((field) => {
+      const input = form.elements[field.key];
+      const value = input.value.trim() === '' ? NaN : Number(input.value);
+      const isInvalid = !(value > 0);
+      input.setAttribute('aria-invalid', String(isInvalid));
+      if (isInvalid) invalid.push(input);
+      values[field.key] = value;
+    });
+    return { values, invalid };
+  }
+
+  function renderResult(shape, values, results) {
+    badgesEl.innerHTML = results
+      .map(
+        (r) => `
+          <div class="rounded-xl border border-brand-border bg-butter-100 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-coffee-700">${r.label}</p>
+            <p class="mt-1 text-2xl font-extrabold text-coffee-900 tabular-nums">
+              ${fmt(r.value)} <span class="text-base font-semibold text-coffee-700">${unitOf(r.pow)}</span>
+            </p>
+          </div>`,
+      )
+      .join('');
+
+    stepsEl.innerHTML = results
+      .map(
+        (r) => `
+          <div class="pt-3 first:pt-0">
+            <p class="font-sans text-xs font-semibold text-coffee-700 mb-1">${r.label}</p>
+            ${r.steps.map((step) => `<p>${step}</p>`).join('')}
+            <p class="font-bold text-coffee-900">${r.sym} = ${fmt(r.value)} ${unitOf(r.pow)}</p>
+          </div>`,
+      )
+      .join('');
+
+    const inputsLine = shape.fields.map((f) => `${f.sym ?? f.key} = ${fmt(values[f.key])} ${UNIT}`).join(', ');
+    copyText = [
+      shape.name,
+      inputsLine,
+      ...results.map((r) => `${r.label} = ${fmt(r.value)} ${unitOf(r.pow)}`),
+    ].join('\n');
+
+    resultCard.classList.remove('hidden');
+    scrollToCard(resultCard);
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const shape = SHAPES[currentKey];
+    if (!shape) return;
+
+    const { values, invalid } = readValues(shape);
+    if (invalid.length) {
+      hideResult();
+      showError('Isi semua kolom dengan angka lebih dari 0.');
+      invalid[0].focus();
+      return;
+    }
+
+    const formula = FORMULAS[currentKey];
+    const message = formula.validate?.(values);
+    if (message) {
+      hideResult();
+      showError(message);
+      return;
+    }
+
+    clearError();
+    renderResult(shape, values, formula.calc(values));
+  });
+
+  // Tanda merah hilang begitu kolom yang salah diperbaiki
+  inputsEl.addEventListener('input', (event) => event.target.removeAttribute('aria-invalid'));
+
+  copyButton.addEventListener('click', async () => {
+    if (!copyText) return;
+    try {
+      await navigator.clipboard.writeText(copyText);
+      copyLabel.textContent = 'Tersalin!';
+    } catch {
+      copyLabel.textContent = 'Gagal menyalin';
+    }
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyLabel.textContent = 'Salin Hasil';
+    }, 1500);
+  });
 
   function renderInputs(shape) {
     inputsEl.innerHTML = shape.fields
@@ -194,7 +514,8 @@ function setupPanel(prefix) {
 
     inputTitle.textContent = `Input Parameter: ${shape.name}`;
     renderInputs(shape);
-    resultCard.classList.add('hidden');
+    clearError();
+    hideResult();
     inputCard.classList.remove('hidden');
     scrollToCard(inputCard);
     firstInput().focus({ preventScroll: true });
@@ -208,10 +529,10 @@ function setupPanel(prefix) {
   resetButton.addEventListener('click', () => {
     form.reset();
     inputsEl.querySelectorAll('[aria-invalid]').forEach((input) => input.removeAttribute('aria-invalid'));
-    resultCard.classList.add('hidden');
+    clearError();
+    hideResult();
     firstInput()?.focus();
   });
-
 }
 
 setupPanel('datar');
