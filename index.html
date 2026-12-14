@@ -4,831 +4,298 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kalkulator Geometri</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
-    <link href="assets/css/style.css"  rel="stylesheet"/>
+    
+    <!-- Hasil Kompilasi Tailwind CSS -->
+    <link href="assets/css/output.css" rel="stylesheet" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col bg-butter-50 text-coffee-900 antialiased">
 
-    <!-- Hero Section -->
-    <div class=" bg-primary bg-gradient text-white py-5">
-      <div class="container text-center">
-        <h1 class="display-4 fw-bold mb-3">
-          <i class="bi bi-rulers me-3"></i>Kalkulator Geometri
-        </h1>
-        <p class="lead mb-4">Hitung luas bangun datar dan volume bangun ruang dengan mudah</p>
-        
-        <!-- Navigation Pills -->
-        <ul class="nav nav-pills justify-content-center gap-2" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active px-4 py-2" id="datar-tab" data-bs-toggle="pill" data-bs-target="#bangun-datar" type="button">
-              <i class="bi bi-square me-2"></i>Bangun Datar
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link nav-link px-4 py-2" id="ruang-tab" data-bs-toggle="pill" data-bs-target="#bangun-ruang" type="button">
-              <i class="bi bi-box me-2 "></i>Bangun Ruang
-            </button>
-          </li>
-        </ul>
-        
+    <!-- HERO SECTION -->
+    <header class="bg-graph-paper mb-8 border-b border-brand-border">
+      <div class="max-w-5xl mx-auto px-4 py-8 md:py-10 flex items-center justify-between gap-10">
+        <div class="max-w-xl">
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-coffee-900 text-balance">
+            Kalkulator Geometri
+          </h1>
+          <p class="mt-3 text-base md:text-lg text-coffee-700 font-medium text-pretty">
+            Hitung luas & keliling bangun datar, serta volume & luas permukaan bangun ruang, lengkap dengan rumus dan langkah pengerjaannya.
+          </p>
+        </div>
+
+        <!-- Gambar segitiga bergaya buku pelajaran: alas a, tinggi t -->
+        <svg class="hidden sm:block w-56 md:w-72 shrink-0 text-brand-brown" viewBox="0 0 280 200" fill="none" aria-hidden="true">
+          <path class="hero-draw" pathLength="1" d="M20 160 H240 L90 30 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+          <g class="hero-fade" stroke="currentColor" stroke-width="1.5">
+            <path d="M90 34 V160" stroke-dasharray="5 5" />
+            <path d="M90 148 H102 V160" />
+            <path d="M20 176 V188 M240 176 V188 M20 182 H240" stroke-width="1.25" />
+          </g>
+          <g class="hero-fade fill-coffee-800 italic font-semibold" style="--delay: 0.9s" font-size="18">
+            <text x="130" y="200" text-anchor="middle" dominant-baseline="auto">a</text>
+            <text x="98" y="104">t</text>
+          </g>
+        </svg>
       </div>
-    </div>
+    </header>
 
-    <!-- Main Content -->
-    <div class="container py-5">
+    <!-- MAIN CONTAINER -->
+    <main class="w-full flex-1 max-w-5xl mx-auto px-4 pb-16">
+
+      <!-- TAB NAVIGATION -->
+      <div class="flex justify-center mb-8">
+        <nav class="flex gap-2 p-1.5 bg-butter-200/60 rounded-2xl max-w-md w-full border border-brand-border" role="tablist">
+          
+          <!-- Tombol Tab Bangun Datar -->
+          <button 
+            class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-200 bg-brand-brown text-white shadow-sm hover:bg-brand-hover"
+            id="datar-tab"
+            aria-controls="datar"
+            aria-selected="true"
+            type="button" 
+            role="tab">
+            <i data-lucide="square" class="w-4 h-4"></i>
+            <span>Bangun Datar</span>
+          </button>
+
+          <!-- Tombol Tab Bangun Ruang -->
+          <button 
+            class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-medium text-sm transition-all duration-200 text-coffee-800 hover:bg-butter-100 hover:text-coffee-900" 
+            id="ruang-tab"
+            aria-controls="ruang"
+            aria-selected="false"
+            tabindex="-1"
+            type="button" 
+            role="tab">
+            <i data-lucide="box" class="w-4 h-4"></i>
+            <span>Bangun Ruang</span>
+          </button>
+
+        </nav>
+      </div>
+
+      <!-- TAB CONTENT WRAPPER -->
       <div class="tab-content">
         
-        <!-- BANGUN DATAR -->
-        <div class="tab-pane fade show active" id="bangun-datar" role="tabpanel">
-          <h2 class="text-center mb-4 fw-bold">
-            <i class="bi bi-grid-3x3-gap me-2"></i>Pilih Bangun Datar
-          </h2>
-
-          <div class="row g-3">
-
-            <!-- Persegi -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalPersegi">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-square me-2"></i>Persegi</h5>
-                </div>
-              </div>
-            </div>
-
-            <!-- Persegi Panjang -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalPersegiPanjang">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-border-width me-2"></i>Persegi Panjang</h5>
-                </div>
-              </div>
-            </div>
-
-            <!-- Segitiga -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalSegitiga">
-                <div class="card-body py-4">
-                <h5 class="card-title mt-3 mb-0"><i class="bi bi-triangle me-2"></i>Segitiga</h5>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Lingkaran -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalLingkaran">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-circle me-2"></i>Lingkaran</h5>
-                </div>
-              </div>
-            </div>
-
-            <!-- Trapesium -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalTrapesium">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-pentagon me-2"></i>Trapesium</h5>
-                </div>
-              </div>
-            </div>
-
-            <!-- Jajaran Genjang -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalJajaranGenjang">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-suit-diamond me-2 " style="display: inline-block; transform: rotate(55deg);"></i>Jajaran Genjang</h5>
-                </div>
-              </div>
-            </div>
-
-            <!-- Belah Ketupat -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalBelahKetupat">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-suit-diamond me-2"></i>Belah Ketupat</h5>
-                </div>
-              </div>
-            </div>
-
-            <!-- Elips -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalElips">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-egg me-2"></i>Elips</h5>
-                </div>
-              </div>
-            </div>
-            
-          </div>
-        </div>
-
-        <!-- BANGUN RUANG -->
-        <div class="tab-pane fade" id="bangun-ruang" role="tabpanel">
-          <h2 class="text-center mb-4 fw-bold">
-            <i class="bi bi-box-seam me-2"></i>Pilih Bangun Ruang
-          </h2>
+        <!-- ================= TAB 1: BANGUN DATAR ================= -->
+        <div class="space-y-8" id="datar" role="tabpanel" aria-labelledby="datar-tab">
           
-          <div class="row g-3">
-            <!-- Kubus -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalKubus">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-box me-2"></i>Kubus</h5>
-                </div>
-              </div>
-            </div>
+          <!-- 1. Grid Pilih Bangun Datar -->
+          <div>
+            <h2 class="text-xl font-bold text-coffee-900 mb-4 text-center flex items-center justify-center gap-2">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-brand-brown"></i> Pilih Bangun Datar
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <button type="button" data-shape="persegi" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="square" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Persegi</span>
+              </button>
 
-            <!-- Balok -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalBalok">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-box-seam me-2"></i>Balok</h5>
-                </div>
-              </div>
-            </div>
+              <button type="button" data-shape="persegi-panjang" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="rectangle-horizontal" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Persegi Panjang</span>
+              </button>
 
-            <!-- Bola -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalBola">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-circle me-2"></i>Bola</h5>
-                </div>
-              </div>
-            </div>
+              <button type="button" data-shape="segitiga" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="triangle" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Segitiga</span>
+              </button>
 
-            <!-- Kerucut -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalKerucut">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-cone me-2"></i>Kerucut</h5>
-                </div>
-              </div>
-            </div>
+              <button type="button" data-shape="lingkaran" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="circle" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Lingkaran</span>
+              </button>
 
-            <!-- Limas -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalLimas">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-gem me-2" style="display: inline-block; transform: rotate(180deg);"></i>Limas Segi-4</h5>
-                </div>
-              </div>
-            </div>
+              <button type="button" data-shape="trapesium" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"><path d="M7 5h10l5 14H2z"/></svg>
+                <span class="font-semibold text-sm">Trapesium</span>
+              </button>
 
-            <!-- Prisma -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalPrisma">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-triangle me-2"></i>Prisma Segitiga</h5>
-                </div>
-              </div>
-            </div>
+              <button type="button" data-shape="jajargenjang" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="rectangle-horizontal" class="w-7 h-7 mb-2 text-brand-brown -skew-x-12 group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Jajargenjang</span>
+              </button>
 
-            <!-- Tabung -->
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card shadow-sm h-100 text-center" role="button" data-bs-toggle="modal" data-bs-target="#modalTabung">
-                <div class="card-body py-4">
-                  <h5 class="card-title mt-3 mb-0"><i class="bi bi-cup-straw me-2"></i>Tabung</h5>
-                </div>
-              </div>
+              <button type="button" data-shape="belah-ketupat" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="diamond" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Belah Ketupat</span>
+              </button>
+
+              <button type="button" data-shape="layang-layang" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="gem" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Layang-Layang</span>
+              </button>
             </div>
           </div>
-        </div>
-        
-      </div>
-    </div>
 
-    <!-- ========== MODALS BANGUN DATAR ========== -->
-  
-    <!-- Modal Persegi -->
-    <div class="modal fade" id="modalPersegi" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Persegi</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="120" height="120" viewBox="0 0 120 120">
-                <rect x="10" y="10" width="100" height="100" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5" rx="4"/>
-                <text x="60" y="65" text-anchor="middle" fill="#0d6efd" font-size="16" font-weight="bold">s</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = s²
-            </div>
-            <form id="formPersegi">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Panjang Sisi (s)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 5" min="0" step="any">
+          <!-- 2. Form Input Dinamis Bangun Datar -->
+          <div class="hidden bg-white p-6 rounded-2xl border border-brand-border shadow-sm max-w-2xl mx-auto" id="datar-input-card">
+            <h3 class="text-lg font-bold text-coffee-900 mb-4 pb-2 border-b border-butter-200 flex items-center gap-2">
+              <i data-lucide="pen-tool" class="w-5 h-5 text-brand-brown"></i>
+              <span>Input Parameter</span>
+            </h3>
+            
+            <form id="form-datar">
+              <div id="datar-inputs" class="space-y-4 mb-6"></div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button type="submit" class="w-full bg-brand-brown hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+                  <i data-lucide="calculator" class="w-5 h-5"></i> Hitung
+                </button>
+                <button type="button" id="reset-datar" class="w-full bg-butter-100 hover:bg-butter-200 text-coffee-800 font-medium py-3 px-6 rounded-xl border border-brand-border transition-all duration-200 flex items-center justify-center gap-2">
+                  <i data-lucide="rotate-ccw" class="w-5 h-5"></i> Reset
+                </button>
               </div>
             </form>
-            <div class="alert alert-success d-none" id="hasilPersegi">
-              <strong>Hasil:</strong> <span></span>
-            </div>
           </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Modal Persegi Panjang -->
-    <div class="modal fade" id="modalPersegiPanjang" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Persegi Panjang</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="150" height="100" viewBox="0 0 150 100">
-                <rect x="10" y="15" width="130" height="70" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5" rx="4"/>
-                <text x="75" y="52" text-anchor="middle" fill="#0d6efd" font-size="14" font-weight="bold">p</text>
-                <text x="145" y="50" text-anchor="end" fill="#0d6efd" font-size="14" font-weight="bold">l</text>
-              </svg>
+          <!-- 3. Kartu Hasil Perhitungan Bangun Datar -->
+          <div class="hidden bg-white p-6 rounded-2xl border border-brand-border shadow-sm max-w-2xl mx-auto space-y-5" id="datar-result-card">
+            <div class="flex items-center justify-between pb-3 border-b border-butter-200">
+              <h3 class="text-lg font-bold text-coffee-900 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+                <span>Hasil Perhitungan</span>
+              </h3>
+              <button type="button" id="copy-datar" class="text-xs font-semibold text-brand-brown hover:text-brand-hover bg-butter-100 hover:bg-butter-200 px-3 py-1.5 rounded-lg border border-brand-border transition-all flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span>Salin Hasil</span>
+              </button>
             </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = p × l
+
+            <!-- Ringkasan Angka Hasil -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="datar-result-badges">
+              <!-- Disunting secara dinamis oleh JS -->
             </div>
-            <form id="formPersegiPanjang">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Panjang (p)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 8" min="0" step="any">
+
+            <!-- Langkah Pengerjaan / Rumus -->
+            <div class="bg-butter-50/60 p-4 rounded-xl border border-butter-200 space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-coffee-800 flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-brand-brown"></i> Rumus & Langkah Pengerjaan
+              </h4>
+              <div class="text-sm text-coffee-800 font-mono space-y-1" id="datar-result-steps">
+                <!-- Disunting secara dinamis oleh JS -->
               </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Lebar (l)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 4" min="0" step="any">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 2: BANGUN RUANG ================= -->
+        <div class="space-y-8 hidden" id="ruang" role="tabpanel" aria-labelledby="ruang-tab">
+          
+          <!-- 1. Grid Pilih Bangun Ruang -->
+          <div>
+            <h2 class="text-xl font-bold text-coffee-900 mb-4 text-center flex items-center justify-center gap-2">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-brand-brown"></i> Pilih Bangun Ruang
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <button type="button" data-shape="kubus" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="box" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Kubus</span>
+              </button>
+
+              <button type="button" data-shape="balok" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="package" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Balok</span>
+              </button>
+
+              <button type="button" data-shape="tabung" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="cylinder" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Tabung</span>
+              </button>
+
+              <button type="button" data-shape="kerucut" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="cone" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Kerucut</span>
+              </button>
+
+              <button type="button" data-shape="bola" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="globe" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Bola</span>
+              </button>
+
+              <button type="button" data-shape="prisma-segitiga" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"><path d="M2 21h10L7 7z"/><path d="M7 7l10-4 5 14-10 4"/></svg>
+                <span class="font-semibold text-sm">Prisma Segitiga</span>
+              </button>
+
+              <button type="button" data-shape="limas-segiempat" class="shape-card flex flex-col items-center justify-center p-5 bg-white rounded-2xl border border-brand-border shadow-sm hover:bg-butter-100 hover:border-brand-brown hover:shadow-md transition-all duration-200 group text-coffee-800">
+                <i data-lucide="pyramid" class="w-7 h-7 mb-2 text-brand-brown group-hover:scale-110 transition-transform"></i>
+                <span class="font-semibold text-sm">Limas Segiempat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Form Input Dinamis Bangun Ruang -->
+          <div class="hidden bg-white p-6 rounded-2xl border border-brand-border shadow-sm max-w-2xl mx-auto" id="ruang-input-card">
+            <h3 class="text-lg font-bold text-coffee-900 mb-4 pb-2 border-b border-butter-200 flex items-center gap-2">
+              <i data-lucide="pen-tool" class="w-5 h-5 text-brand-brown"></i>
+              <span>Input Parameter</span>
+            </h3>
+            
+            <form id="form-ruang">
+              <div id="ruang-inputs" class="space-y-4 mb-6"></div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button type="submit" class="w-full bg-brand-brown hover:bg-brand-hover text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+                  <i data-lucide="calculator" class="w-5 h-5"></i> Hitung
+                </button>
+                <button type="button" id="reset-ruang" class="w-full bg-butter-100 hover:bg-butter-200 text-coffee-800 font-medium py-3 px-6 rounded-xl border border-brand-border transition-all duration-200 flex items-center justify-center gap-2">
+                  <i data-lucide="rotate-ccw" class="w-5 h-5"></i> Reset
+                </button>
               </div>
             </form>
-            <div class="alert alert-success d-none" id="hasilPersegiPanjang">
-              <strong>Hasil:</strong> <span></span>
-            </div>
           </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Modal Segitiga -->
-    <div class="modal fade" id="modalSegitiga" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Segitiga</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="120" height="110" viewBox="0 0 120 110">
-                <polygon points="60,10 10,100 110,100" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5"/>
-                <line x1="60" y1="10" x2="60" y2="100" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="70" y="55" fill="#dc3545" font-size="14" font-weight="bold">t</text>
-                <text x="60" y="110" text-anchor="middle" fill="#0d6efd" font-size="14" font-weight="bold">a</text>
-              </svg>
+          <!-- 3. Kartu Hasil Perhitungan Bangun Ruang -->
+          <div class="hidden bg-white p-6 rounded-2xl border border-brand-border shadow-sm max-w-2xl mx-auto space-y-5" id="ruang-result-card">
+            <div class="flex items-center justify-between pb-3 border-b border-butter-200">
+              <h3 class="text-lg font-bold text-coffee-900 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+                <span>Hasil Perhitungan</span>
+              </h3>
+              <button type="button" id="copy-ruang" class="text-xs font-semibold text-brand-brown hover:text-brand-hover bg-butter-100 hover:bg-butter-200 px-3 py-1.5 rounded-lg border border-brand-border transition-all flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span>Salin Hasil</span>
+              </button>
             </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = ½ × a × t
-            </div>
-            <form id="formSegitiga">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Alas (a)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 6" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi (t)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 4" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilSegitiga">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Modal Lingkaran -->
-    <div class="modal fade" id="modalLingkaran" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Lingkaran</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="110" height="110" viewBox="0 0 110 110">
-                <circle cx="55" cy="55" r="45" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5"/>
-                <line x1="55" y1="55" x2="100" y2="55" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="77" y="50" fill="#dc3545" font-size="14" font-weight="bold">r</text>
-              </svg>
+            <!-- Ringkasan Angka Hasil -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="ruang-result-badges">
+              <!-- Disunting secara dinamis oleh JS -->
             </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = π × r²
-            </div>
-            <form id="formLingkaran">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Jari-jari (r)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 7" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilLingkaran">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Modal Trapesium -->
-    <div class="modal fade" id="modalTrapesium" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Trapesium</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="130" height="100" viewBox="0 0 130 100">
-                <polygon points="30,15 100,15 120,85 10,85" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5"/>
-                <line x1="65" y1="15" x2="65" y2="85" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="40" y="12" text-anchor="middle" fill="#0d6efd" font-size="14" font-weight="bold">a</text>
-                <text x="65" y="95" text-anchor="middle" fill="#0d6efd" font-size="14" font-weight="bold">b</text>
-                <text x="72" y="50" fill="#dc3545" font-size="14" font-weight="bold">t</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = ½ × (a + b) × t
-            </div>
-            <form id="formTrapesium">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Sisi Atas (a)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 4" min="0" step="any">
+            <!-- Langkah Pengerjaan / Rumus -->
+            <div class="bg-butter-50/60 p-4 rounded-xl border border-butter-200 space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-coffee-800 flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-brand-brown"></i> Rumus & Langkah Pengerjaan
+              </h4>
+              <div class="text-sm text-coffee-800 font-mono space-y-1" id="ruang-result-steps">
+                <!-- Disunting secara dinamis oleh JS -->
               </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Sisi Bawah (b)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 8" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi (t)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 5" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilTrapesium">
-              <strong>Hasil:</strong> <span></span>
             </div>
           </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Modal Jajaran Genjang -->
-    <div class="modal fade" id="modalJajaranGenjang" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Jajaran Genjang</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="130" height="100" viewBox="0 0 130 100">
-                <polygon points="25,15 115,15 105,85 15,85" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5"/>
-                <line x1="70" y1="15" x2="60" y2="85" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="70" y="12" text-anchor="middle" fill="#0d6efd" font-size="14" font-weight="bold">a</text>
-                <text x="67" y="50" fill="#dc3545" font-size="14" font-weight="bold">t</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = a × t
-            </div>
-            <form id="formJajaranGenjang">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Alas (a)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 8" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi (t)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 5" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilJajarGenjang">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Modal Belah Ketupat -->
-    <div class="modal fade" id="modalBelahKetupat" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Belah Ketupat</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="110" height="110" viewBox="0 0 110 110">
-                <polygon points="55,10 100,55 55,100 10,55" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5"/>
-                <line x1="10" y1="55" x2="100" y2="55" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <line x1="55" y1="10" x2="55" y2="100" stroke="#198754" stroke-width="2" stroke-dasharray="5"/>
-                <text x="55" y="60" text-anchor="middle" fill="#dc3545" font-size="12" font-weight="bold">d₁</text>
-                <text x="60" y="25" fill="#198754" font-size="12" font-weight="bold">d₂</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = ½ × d₁ × d₂
-            </div>
-            <form id="formBelahKetupat">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Diagonal 1 (d₁)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 10" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Diagonal 2 (d₂)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 6" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilBelah Ketupat">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
       </div>
-    </div>
 
-    <!-- Modal Elips -->
-    <div class="modal fade" id="modalElips" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Elips</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="140" height="100" viewBox="0 0 140 100">
-                <ellipse cx="70" cy="50" rx="60" ry="35" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5"/>
-                <line x1="70" y1="50" x2="130" y2="50" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <line x1="70" y1="15" x2="70" y2="85" stroke="#198754" stroke-width="2" stroke-dasharray="5"/>
-                <text x="100" y="45" fill="#dc3545" font-size="14" font-weight="bold">a</text>
-                <text x="75" y="35" fill="#198754" font-size="14" font-weight="bold">b</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> L = π × a × b
-            </div>
-            <form id="formElips">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Sumbu Mayor (a)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 8" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Sumbu Minor (b)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 5" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilElips">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========== MODALS BANGUN RUANG ========== -->
-
-    <!-- Modal Kubus -->
-    <div class="modal fade" id="modalKubus" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Kubus</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="110" height="110" viewBox="0 0 110 110">
-                <polygon points="20,30 80,30 80,90 20,90" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <polygon points="20,30 40,10 100,10 80,30" fill="rgba(25,135,84,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <polygon points="80,30 100,10 100,70 80,90" fill="rgba(25,135,84,0.05)" stroke="#0d6efd" stroke-width="2"/>
-                <text x="50" y="65" text-anchor="middle" fill="#0d6efd" font-size="16" font-weight="bold">s</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> V = s³
-            </div>
-            <form id="formKubus">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Panjang Rusuk (s)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 5" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilKubus">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Balok -->
-    <div class="modal fade" id="modalBalok" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Balok</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="130" height="110" viewBox="0 0 130 110">
-                <polygon points="10,40 80,40 80,100 10,100" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <polygon points="10,40 35,15 105,15 80,40" fill="rgba(25,135,84,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <polygon points="80,40 105,15 105,75 80,100" fill="rgba(25,135,84,0.05)" stroke="#0d6efd" stroke-width="2"/>
-                <text x="45" y="75" text-anchor="middle" fill="#0d6efd" font-size="12" font-weight="bold">p,l,t</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> V = p × l × t
-            </div>
-            <form id="formBalok">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Panjang (p)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 8" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Lebar (l)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 4" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi (t)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 6" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilBalok">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Bola -->
-    <div class="modal fade" id="modalBola" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Bola</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="110" height="110" viewBox="0 0 110 110">
-                <circle cx="55" cy="55" r="45" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2.5"/>
-                <ellipse cx="55" cy="55" rx="45" ry="15" fill="none" stroke="#0d6efd" stroke-width="1.5" stroke-dasharray="5"/>
-                <line x1="55" y1="55" x2="100" y2="55" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="77" y="50" fill="#dc3545" font-size="14" font-weight="bold">r</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> V = 4/3 × π × r³
-            </div>
-            <form id="formBola">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Jari-jari (r)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 7" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilBola">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Kerucut -->
-    <div class="modal fade" id="modalKerucut" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Kerucut</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="100" height="120" viewBox="0 0 100 120">
-                <line x1="50" y1="10" x2="12" y2="100" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="50" y1="10" x2="88" y2="100" stroke="#0d6efd" stroke-width="2"/>
-                <ellipse cx="50" cy="100" rx="38" ry="12" fill="rgba(25,135,84,0.25)" stroke="#0d6efd" stroke-width="2"/>
-                <polygon points="50,10 12,100 88,100" fill="rgba(25,135,84,0.1)"/>
-                <line x1="50" y1="10" x2="50" y2="100" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="55" y="55" fill="#dc3545" font-size="14" font-weight="bold">t</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> V = 1/3 × π × r² × t
-            </div>
-            <form id="formKerucut">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Jari-jari Alas (r)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 5" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi (t)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 12" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilKerucut">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Limas -->
-    <div class="modal fade" id="modalLimas" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Limas Segi-4</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="110" height="110" viewBox="0 0 110 110">
-                <polygon points="15,85 95,85 75,65 35,65" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="55" y1="15" x2="15" y2="85" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="55" y1="15" x2="95" y2="85" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="55" y1="15" x2="35" y2="65" stroke="#0d6efd" stroke-width="1.5" stroke-dasharray="4"/>
-                <line x1="55" y1="15" x2="75" y2="65" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="55" y1="15" x2="55" y2="85" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="60" y="50" fill="#dc3545" font-size="14" font-weight="bold">t</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> V = 1/3 × s² × t
-            </div>
-            <form id="formLimas">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Sisi Alas (s)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 6" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi (t)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 9" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilLimas">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Prisma -->
-    <div class="modal fade" id="modalPrisma" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Prisma Segitiga</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="120" height="110" viewBox="0 0 120 110">
-                <polygon points="60,10 15,90 105,90" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <polygon points="75,25 30,105 120,105" fill="rgba(25,135,84,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="60" y1="10" x2="75" y2="25" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="15" y1="90" x2="30" y2="105" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="105" y1="90" x2="120" y2="105" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="60" y1="10" x2="60" y2="90" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="65" y="50" fill="#dc3545" font-size="12" font-weight="bold">t_alas</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> V = ½ × a × t_alas × t_prisma
-            </div>
-            <form id="formPrisma">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Alas Segitiga (a)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 6" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi Segitiga (t_alas)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 4" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi Prisma (t_prisma)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 10" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilPrisma">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Tabung -->
-    <div class="modal fade" id="modalTabung" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title text-center w-100">Tabung</h5>
-          </div>
-          <div class="modal-body">
-            <div class="text-center mb-3">
-              <svg width="100" height="120" viewBox="0 0 100 120">
-                <ellipse cx="50" cy="25" rx="38" ry="12" fill="rgba(13,110,253,0.1)" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="12" y1="25" x2="12" y2="95" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="88" y1="25" x2="88" y2="95" stroke="#0d6efd" stroke-width="2"/>
-                <ellipse cx="50" cy="95" rx="38" ry="12" fill="rgba(25,135,84,0.25)" stroke="#0d6efd" stroke-width="2"/>
-                <line x1="50" y1="95" x2="50" y2="25" stroke="#dc3545" stroke-width="2" stroke-dasharray="5"/>
-                <text x="55" y="60" fill="#dc3545" font-size="14" font-weight="bold">t</text>
-              </svg>
-            </div>
-            <div class="alert alert-info">
-              <strong>Rumus:</strong> V = π × r² × t
-            </div>
-            <form id="formTabung">
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Jari-jari (r)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 3" min="0" step="any">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Tinggi (t)</label>
-                <input type="number" class="form-control" placeholder="Contoh: 8" min="0" step="any">
-              </div>
-            </form>
-            <div class="alert alert-success d-none" id="hasilTabung">
-              <strong>Hasil:</strong> <span></span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-            <button type="button" class="btn btn-primary">Hitung</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-4 mt-5">
-      <div class="container">
-        <p class="mb-0">&copy; 2026 Taqiyyah Adha</p>
-      </div>
+    <footer class="border-t border-brand-border bg-butter-100 py-6 text-center">
+      <p class="text-sm font-medium text-coffee-700">&copy; 2026 Taqiyyah Adha</p>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- Lucide Icons CDN & Inisialisasi -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
     <script src="assets/js/script.js"></script>
     
   </body>
