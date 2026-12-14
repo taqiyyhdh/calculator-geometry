@@ -40,10 +40,10 @@
           
           <!-- Tombol Tab Bangun Datar -->
           <button 
-            class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-sm transition-rall duration-200 bg-brand-brown text-white shadow-sm hover:bg-brand-hover active" 
-            id="datar-tab" 
-            data-bs-toggle="tab" 
-            data-bs-target="#datar" 
+            class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-200 bg-brand-brown text-white shadow-sm hover:bg-brand-hover"
+            id="datar-tab"
+            aria-controls="datar"
+            aria-selected="true"
             type="button" 
             role="tab">
             <i class="bi bi-square text-base"></i>
@@ -53,9 +53,10 @@
           <!-- Tombol Tab Bangun Ruang -->
           <button 
             class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-medium text-sm transition-all duration-200 text-coffee-800 hover:bg-butter-100 hover:text-coffee-900" 
-            id="ruang-tab" 
-            data-bs-toggle="tab" 
-            data-bs-target="#ruang" 
+            id="ruang-tab"
+            aria-controls="ruang"
+            aria-selected="false"
+            tabindex="-1"
             type="button" 
             role="tab">
             <i class="bi bi-box text-base"></i>
@@ -69,7 +70,7 @@
       <div class="tab-content">
         
         <!-- ================= TAB 1: BANGUN DATAR ================= -->
-        <div class="tab-pane fade show active space-y-8" id="datar" role="tabpanel">
+        <div class="space-y-8" id="datar" role="tabpanel" aria-labelledby="datar-tab">
           
           <!-- 1. Grid Pilih Bangun Datar -->
           <div>
@@ -172,7 +173,7 @@
         </div>
 
         <!-- ================= TAB 2: BANGUN RUANG ================= -->
-        <div class="tab-pane fade space-y-8 hidden" id="ruang" role="tabpanel">
+        <div class="space-y-8 hidden" id="ruang" role="tabpanel" aria-labelledby="ruang-tab">
           
           <!-- 1. Grid Pilih Bangun Ruang -->
           <div>
