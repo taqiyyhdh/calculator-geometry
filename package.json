@@ -11,16 +11,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/taqiyyhdh/kalkulator-geometri.git"
+    "url": "git+https://github.com/taqiyyhdh/calculator-geometry.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/taqiyyhdh/kalkulator-geometri/issues"
+    "url": "https://github.com/taqiyyhdh/calculator-geometry/issues"
   },
-  "homepage": "https://github.com/taqiyyhdh/kalkulator-geometri#readme",
+  "homepage": "https://github.com/taqiyyhdh/calculator-geometry#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "concurrently": "^10.1.0",

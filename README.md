@@ -4,7 +4,7 @@
 
 Kalkulator untuk menghitung luas & keliling bangun datar serta volume & luas permukaan bangun ruang, lengkap dengan rumus dan langkah pengerjaannya.
 
-🌐 **Live Demo:** https://taqiyyhdh.github.io/kalkulator-geometri/
+🌐 **Live Demo:** https://taqiyyhdh.github.io/calculator-geometry/
 
 ## 📸 Preview
 <img width="853" height="472" alt="Preview Kalkulator Geometri" src="https://github.com/user-attachments/assets/4a52312f-9f78-42c2-ac13-4dd4ee11932b" />
